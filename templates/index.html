@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="http://127.0.0.1:5500/home.html">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>📰 Fake News Detector</h1>
+
+        <form action="/predict" method="post">
+            <label>News Headline:</label>
+            <input type="text" name="headline" placeholder="Enter News Headline..." required>
+
+            <label>Full News Content:</label>
+            <textarea name="news" placeholder="Paste full news article here..." rows="8" required></textarea>
+
+            <div class="checkbox">
+                <input type="checkbox" id="terms" required>
+                <label for="terms"> I agree to the Terms & Conditions</label>
+            </div>
+
+            <button type="submit">Check News Authenticity</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer>© 2025 Fake News Detector | All Rights Reserved</footer>
+
+</body>
+
+</html>
